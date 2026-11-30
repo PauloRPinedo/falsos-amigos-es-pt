@@ -1,0 +1,963 @@
+es,pt,label,classe,split,parcial
+abierto,aberto,1,cognato,treino,False
+abonar,abonar,0,falso amigo,teste,False
+aborrecer,aborrecer,0,falso amigo,treino,False
+abrigo,abrigo,0,falso amigo,treino,False
+abril,abril,1,cognato,treino,False
+acceso,aceso,0,falso amigo,treino,False
+acceso,acesso,1,cognato,teste,False
+aceitar,aceitar,0,falso amigo,treino,False
+aceite,aceite,0,falso amigo,treino,False
+aceite,azeite,0,falso amigo,treino,False
+acoger,acolher,1,cognato,teste,False
+acordar,acordar,0,falso amigo,treino,False
+acostar,acostar,0,falso amigo,treino,False
+adelante,adiante,-1,só tradução,treino,False
+adelante,entre,-1,só tradução,teste,False
+adiós,adeus,1,cognato,treino,False
+adobar,adubar,0,falso amigo,treino,False
+adobo,adubo,0,falso amigo,treino,False
+aduana,alfândega,-1,só tradução,treino,False
+afeitar,afectar,0,falso amigo,treino,False
+agasajo,agasalho,0,falso amigo,treino,False
+agosto,agosto,1,cognato,teste,False
+agrión,agrião,0,falso amigo,treino,False
+ahorrar,poupar,-1,só tradução,teste,False
+aislar,isolar,-1,só tradução,teste,False
+alargar,alargar,0,falso amigo,treino,False
+albahaca,manjericão,-1,só tradução,treino,False
+albornoz,albornoz,0,falso amigo,treino,False
+aldea,aldeia,1,cognato,treino,False
+aleación,liga,-1,só tradução,treino,False
+alejado,aleijado,0,falso amigo,teste,False
+alejar,aleijar,0,falso amigo,treino,False
+Alentar,Encorajar,-1,só tradução,treino,False
+alguién,alguém,1,cognato,treino,False
+alianza,aliança,1,cognato,treino,False
+alias,aliás,0,falso amigo,treino,False
+alto,alto,1,cognato,treino,False
+alza,alça,0,falso amigo,treino,False
+amar,amar,1,cognato,treino,False
+ancho,largo,-1,só tradução,treino,False
+anchura,largura,-1,só tradução,teste,False
+anécdota,anedota,0,falso amigo,treino,False
+animal,bicho,-1,só tradução,treino,False
+ano,ano,0,falso amigo,treino,False
+anteayer,anteontem,-1,só tradução,treino,False
+anteojos,óculos,-1,só tradução,teste,False
+año,anho,0,falso amigo,treino,False
+apagar,apagar,0,falso amigo,teste,False
+apaño,apanho,0,falso amigo,treino,False
+aparato,aparato,0,falso amigo,teste,False
+apasionado,apaixonado,0,falso amigo,teste,False
+apenas,apenas,0,falso amigo,treino,False
+apertura,abertura,1,cognato,treino,False
+aprovechar,aproveitar,1,cognato,treino,False
+aprovechar,aproveitar,1,cognato,treino,False
+apurar,apurar,0,falso amigo,treino,False
+armadillo,armadilha,0,falso amigo,treino,False
+armonía,harmonia,1,cognato,treino,False
+asa,asa,0,falso amigo,teste,False
+asignar,assinar,0,falso amigo,treino,False
+asignatura,assinatura,0,falso amigo,treino,False
+asistentes,participantes,-1,só tradução,treino,False
+associaciones,parcerias,-1,só tradução,teste,False
+astuta,esperta,-1,só tradução,teste,False
+atrio,átrio,0,falso amigo,treino,False
+aula,aula,0,falso amigo,teste,False
+aún,ainda,-1,só tradução,treino,False
+aunque,contudo,-1,só tradução,teste,False
+aunque,porém,-1,só tradução,treino,False
+avance,progresso,-1,só tradução,teste,False
+ayer,ontem,-1,só tradução,treino,False
+ayuda,ajuda,1,cognato,treino,False
+azar,azar,0,falso amigo,treino,False
+bailar,dançar,-1,só tradução,treino,False
+baile,dança,-1,só tradução,treino,False
+bajo,baixo,1,cognato,treino,False
+balcón,balcão,0,falso amigo,teste,False
+balón,balão,0,falso amigo,treino,False
+balsa,balsa,1,cognato,treino,False
+balsa,jangada,-1,só tradução,treino,False
+baranda,varanda,0,falso amigo,teste,False
+barandilla,varanda,0,falso amigo,treino,False
+barata,barata,0,falso amigo,treino,False
+bárbaro,bárbaro,0,falso amigo,treino,False
+basura,lixo,-1,só tradução,treino,False
+basura,vassoura,0,falso amigo,treino,False
+batata,batata,0,falso amigo,treino,False
+bazofia,bazófia,0,falso amigo,treino,False
+beata,beata,0,falso amigo,treino,False
+beca,beca,0,falso amigo,teste,False
+bello,belo,1,cognato,teste,False
+bello,bonito,-1,só tradução,treino,False
+beneplácito,favoravelmente,-1,só tradução,treino,False
+berro,berro,0,falso amigo,treino,False
+bicha,bicha,0,falso amigo,treino,False
+billa,bilha,0,falso amigo,treino,False
+billete,bilhete,0,falso amigo,treino,False
+billetera,bilheteira,0,falso amigo,treino,False
+bizcocho,biscoito,0,falso amigo,treino,False
+boato,boato,0,falso amigo,treino,False
+bocadillo,bocadinho,0,falso amigo,treino,False
+bocado,bocado,0,falso amigo,teste,False
+boda,boda,0,falso amigo,treino,False
+bodega,bodega,0,falso amigo,treino,False
+bola,bola,0,falso amigo,treino,False
+bollo,bolo,0,falso amigo,teste,False
+bolo,bolo,0,falso amigo,treino,False
+bolsa,bolsa,0,falso amigo,treino,False
+bolso,bolso,0,falso amigo,treino,False
+borracha,borracha,0,falso amigo,treino,False
+borracho,borracho,0,falso amigo,treino,False
+borrador,borrador,0,falso amigo,treino,False
+borrar,borrar,0,falso amigo,teste,False
+bosques,florestas,-1,só tradução,treino,False
+botella,botelha,1,cognato,treino,False
+botella,garrafa,-1,só tradução,treino,False
+bragas,bragas,0,falso amigo,teste,False
+brincar,brincar,0,falso amigo,treino,False
+brinco,brinco,0,falso amigo,treino,False
+bueno,bom,-1,só tradução,treino,False
+búqueda,busca,1,cognato,treino,False
+burla,burla,0,falso amigo,treino,False
+burlón,burlão,0,falso amigo,teste,False
+buscavam,procuravam,-1,só tradução,teste,False
+cabida,cabide,0,falso amigo,treino,False
+cacho,cacho,0,falso amigo,treino,False
+caco,caco,0,falso amigo,treino,False
+caco,cacos,0,falso amigo,treino,False
+cada,cada,1,cognato,treino,False
+cadera,cadeira,0,falso amigo,treino,False
+caer,cair,1,cognato,treino,False
+caida,queda,-1,só tradução,treino,False
+cajón,caixão,0,falso amigo,treino,False
+cáliz,cálice,0,falso amigo,treino,False
+callado,calmo,-1,só tradução,treino,False
+callado,quieto,-1,só tradução,treino,False
+callar,caiar,0,falso amigo,treino,False
+callar,calhar,0,falso amigo,treino,False
+calle,rua,-1,só tradução,treino,False
+calzas,calças,0,falso amigo,treino,False
+calzones,calções,0,falso amigo,treino,False
+camada,camada,0,falso amigo,treino,False
+camarero,camareiro,0,falso amigo,teste,False
+camarote,camarote,0,falso amigo,treino,False
+cambiar,cambiar,0,falso amigo,teste,False
+cambiar,mudar,-1,só tradução,treino,False
+cambio,câmbio,0,falso amigo,treino,False
+camelo,camelo,0,falso amigo,treino,False
+camino,caminho,1,cognato,treino,False
+camioneta,camioneta,0,falso amigo,treino,False
+cana,cana,0,falso amigo,treino,False
+carecer,carecer,0,falso amigo,treino,False
+carnicería,açougue,-1,só tradução,treino,False
+carpeta,carpete,0,falso amigo,treino,False
+carro,carro,0,falso amigo,treino,False
+carroza,carroça,0,falso amigo,treino,False
+carruaje,carruagem,0,falso amigo,treino,False
+cartón,cartão,0,falso amigo,treino,False
+casal,casal,0,falso amigo,treino,False
+casar,caçar,0,falso amigo,treino,False
+cava,cave,0,falso amigo,teste,False
+cayado,caiado,0,falso amigo,treino,False
+celos,selos,0,falso amigo,treino,False
+celo,zelo,0,falso amigo,teste,False
+cena,cena,0,falso amigo,treino,False
+cena,jantar,-1,só tradução,treino,False
+cerca,cerca,0,falso amigo,treino,False
+cerrar,fechar,-1,só tradução,treino,False
+chatear,chatear,0,falso amigo,teste,False
+chato,chato,0,falso amigo,treino,False
+chinés,chinês,0,falso amigo,treino,False
+chocar,chocar,0,falso amigo,treino,False
+chorizo,chouriço,0,falso amigo,treino,False
+chulo,chulo,0,falso amigo,treino,False
+cierto,certo,0,falso amigo,treino,False
+cigarro,cigarro,0,falso amigo,treino,False
+cinta,cinta,0,falso amigo,treino,False
+ciudadana,cidadã,1,cognato,teste,False
+claves,essenciais,-1,só tradução,treino,False
+clavo,cravo,0,falso amigo,treino,False
+cobra,cobra,0,falso amigo,treino,False
+coche,carro,-1,só tradução,treino,False
+coche,coche,0,falso amigo,treino,False
+cola,cola,0,falso amigo,treino,False
+colada,colada,0,falso amigo,treino,False
+colar,colar,0,falso amigo,treino,False
+columpio,baloiço,-1,só tradução,teste,False
+columpio,balouço,-1,só tradução,teste,False
+combinar,combinar,0,falso amigo,treino,False
+comedor,comedor,0,falso amigo,treino,False
+competencia,competência,0,falso amigo,treino,False
+complemento,complemento,1,cognato,teste,False
+concepto,conceito,1,cognato,treino,False
+concertar,consertar,0,falso amigo,treino,False
+concurrencia,concorrência,0,falso amigo,treino,False
+contaminar,contaminar,0,falso amigo,treino,False
+contenidas,contidas,1,cognato,treino,False
+contestar,contestar,0,falso amigo,treino,False
+continuar,prosseguir,-1,só tradução,treino,False
+contraidos,assumidos,-1,só tradução,treino,False
+contratiempo,revezes,-1,só tradução,teste,False
+convicto,convicto,0,falso amigo,treino,False
+cooperación,cooperação,1,cognato,treino,False
+copa,copa,0,falso amigo,treino,False
+copo,copo,0,falso amigo,teste,False
+corrida,corrida,0,falso amigo,treino,True
+corvo,corvo,0,falso amigo,teste,False
+costas,costas,0,falso amigo,teste,False
+coto,coto,0,falso amigo,treino,False
+Creer,Acreditar,-1,só tradução,treino,False
+crianza,criança,0,falso amigo,treino,False
+cuadro,quadro,0,falso amigo,treino,True
+cuarto,quarto,1,cognato,treino,False
+cuchillo,faca,-1,só tradução,treino,False
+cueca,cuecas,0,falso amigo,treino,False
+cuello,coelho,0,falso amigo,treino,False
+cuenta,conta,1,cognato,treino,False
+cuidado,atenção,-1,só tradução,teste,False
+cuidado,cuidado,1,cognato,treino,False
+culturales,culturais,1,cognato,treino,False
+Cumbre,Cúpula,-1,só tradução,treino,False
+cumplimentar,cumprimentar,0,falso amigo,teste,False
+curso,curso,0,falso amigo,treino,False
+delgado,magro,-1,só tradução,treino,False
+delincuentes,criminosos,-1,só tradução,treino,False
+demasiado,demasiado,1,cognato,treino,False
+dependiente,dependente,0,falso amigo,treino,True
+derecho,direito,1,cognato,treino,False
+desabrochar,desabrochar,0,falso amigo,treino,False
+desarrollo,desenvolvimento,-1,só tradução,treino,False
+desechable,desejável,0,falso amigo,treino,False
+desenvolver,desenvolver,0,falso amigo,treino,False
+desenvolverse,desenvolver-se,0,falso amigo,treino,False
+desenvolvimiento,desenvolvimento,0,falso amigo,treino,False
+desgrasado,desgraçado,0,falso amigo,teste,False
+desmanchar,desmanchar,0,falso amigo,treino,False
+despacho,despacho,0,falso amigo,teste,True
+despejar,despejar,0,falso amigo,treino,False
+despertar,acordar,-1,só tradução,treino,False
+despido,despido,0,falso amigo,treino,False
+desplegar,envidar,-1,só tradução,treino,False
+destinar,destinar,1,cognato,treino,False
+diálogo,diálogo,1,cognato,treino,False
+diciembre,dezembro,1,cognato,treino,False
+diferencias,diferenças,1,cognato,treino,False
+diferente,diferente,1,cognato,treino,False
+digito,algarismo,-1,só tradução,teste,False
+diseñar,desenhar,0,falso amigo,treino,False
+diseño,desenho,0,falso amigo,treino,False
+distinto,distinto,0,falso amigo,teste,True
+doce,doce,0,falso amigo,treino,False
+donde,donde,0,falso amigo,teste,False
+donde,onde,1,cognato,teste,False
+dormitorio,dormitório,0,falso amigo,teste,False
+dormitório,quarto,-1,só tradução,treino,False
+drogadicto,drogadito,0,falso amigo,treino,False
+eléctrico,eléctrico,0,falso amigo,teste,False
+elegidos,eleitos,1,cognato,treino,False
+embarazada,embaraçada,0,falso amigo,treino,False
+embarazar,embaraçar,0,falso amigo,treino,False
+embutido,embutido,0,falso amigo,treino,False
+emfermo,doente,-1,só tradução,teste,False
+empezar,empeçar,0,falso amigo,treino,False
+empujar,empurrar,1,cognato,treino,False
+enamorado,namorado,0,falso amigo,treino,False
+enamorar,namorar,0,falso amigo,treino,False
+encerrar,encerrar,0,falso amigo,teste,False
+encontrar,encontrar,1,cognato,treino,False
+en_cuanto,enquanto,0,falso amigo,treino,False
+encuesta,encosta,0,falso amigo,treino,False
+enero,janeiro,-1,só tradução,treino,False
+enfermedades,doenças,-1,só tradução,treino,False
+engrasado,engraçado,0,falso amigo,treino,False
+entonces,então,-1,só tradução,treino,False
+ermita,eremita,0,falso amigo,treino,False
+escenario,palco,-1,só tradução,treino,False
+escoba,escova,0,falso amigo,teste,False
+escritorio,escritório,0,falso amigo,treino,False
+esfuerzos,esforços,1,cognato,treino,False
+espantoso,espantoso,0,falso amigo,teste,False
+especia,espécie,0,falso amigo,treino,False
+esposas,esposas,0,falso amigo,treino,True
+estados,estados,1,cognato,treino,False
+estafa,estafa,0,falso amigo,teste,False
+estafar,estafar,0,falso amigo,treino,False
+estante,estante,0,falso amigo,treino,False
+estilista,estilista,0,falso amigo,treino,False
+estofado,estofado,0,falso amigo,treino,False
+estrechamente,estreitamente,1,cognato,treino,False
+estufa,estufa,0,falso amigo,treino,False
+evaluar,avaliar,-1,só tradução,treino,False
+exención,isenção,0,falso amigo,treino,False
+experto,esperto,0,falso amigo,treino,False
+explotar,explorar,0,falso amigo,treino,False
+exprimir,exprimir,0,falso amigo,treino,False
+exquisito,esquisito,0,falso amigo,treino,False
+extrañar,estranhar,0,falso amigo,treino,False
+falda,saia,-1,só tradução,treino,False
+fantasía,fantasia,0,falso amigo,treino,True
+faro,faro,0,falso amigo,treino,False
+farol,farol,0,falso amigo,treino,False
+febrero,fevereiro,1,cognato,treino,False
+fechado,fechado,0,falso amigo,treino,False
+fechar,fechar,0,falso amigo,treino,False
+feria,férias,0,falso amigo,treino,False
+fichado,fichado,0,falso amigo,treino,True
+firma,firma,0,falso amigo,teste,False
+fiscal,fiscal,0,falso amigo,treino,True
+flaco,fraco,0,falso amigo,teste,False
+fortalecimiento,fortalecimiento,1,cognato,treino,False
+frente,frente,0,falso amigo,treino,True
+fuerza,força,1,cognato,treino,False
+funcionario,funcionário,0,falso amigo,treino,True
+funda,funda,0,falso amigo,treino,False
+gabinete,gabinete,0,falso amigo,treino,True
+gafas,óculos,-1,só tradução,treino,False
+gajo,gajo,0,falso amigo,teste,False
+galleta,bolacha,-1,só tradução,treino,False
+galleta,galheta,0,falso amigo,treino,False
+galletero,galheteiro,0,falso amigo,treino,False
+gallo,galho,0,falso amigo,treino,False
+galo,galo,0,falso amigo,teste,False
+ganado,gado,-1,só tradução,treino,False
+ganancia,ganância,0,falso amigo,treino,False
+ganga,ganga,0,falso amigo,treino,False
+general,general,0,falso amigo,treino,True
+gente,gente,0,falso amigo,treino,False
+gira,gira,0,falso amigo,treino,False
+giro,giro,0,falso amigo,teste,False
+gobierno,governo,1,cognato,treino,False
+gordo,gordo,1,cognato,treino,False
+gozar,gozar,0,falso amigo,treino,False
+gracias,obrigado,-1,só tradução,treino,False
+grada,grade,0,falso amigo,treino,False
+grado,grau,1,cognato,teste,False
+grande,grande,1,cognato,treino,False
+grano,grão,0,falso amigo,treino,False
+grasa,graça,0,falso amigo,treino,False
+guapo,belo,-1,só tradução,treino,False
+guapo,bonito,-1,só tradução,treino,False
+guiso,guizo,0,falso amigo,treino,False
+guitarra,guitarra,0,falso amigo,treino,False
+guitarra,viola,-1,só tradução,treino,False
+guitarra,violão,-1,só tradução,treino,False
+habitación,habitação,0,falso amigo,treino,False
+habitación,quarto,-1,só tradução,teste,False
+hablo,falo,-1,só tradução,treino,False
+halagar,alagar,0,falso amigo,treino,False
+hallar,encontrar,-1,só tradução,teste,False
+hembras,fêmeas,-1,só tradução,teste,False
+heridos,feridos,1,cognato,treino,False
+hermana,irmã,-1,só tradução,treino,False
+hermoso,belo,-1,só tradução,treino,False
+hinchada,inchada,0,falso amigo,treino,False
+icono,ícone,1,cognato,treino,False
+ictericia,icterícia,1,cognato,treino,False
+ideal,ideal,1,cognato,treino,False
+idealismo,idealismo,1,cognato,treino,False
+idealista,idealista,1,cognato,treino,False
+idealizar,idealizar,1,cognato,treino,False
+idealmente,idealmente,1,cognato,teste,False
+idear,conceber,-1,só tradução,treino,False
+ídem,idem,1,cognato,treino,False
+idéntico,idêntico,1,cognato,treino,False
+idilio,idílio,1,cognato,treino,False
+idioma,língua,1,cognato,treino,False
+idiosincrasia,idiossincrasia,1,cognato,teste,False
+ídolo,ídolo,1,cognato,teste,False
+idóneo,capaz,-1,só tradução,teste,False
+iglesia,igreja,1,cognato,treino,False
+iglú,iglu,1,cognato,treino,False
+ignominioso,inglório,-1,só tradução,treino,False
+ignorancia,inexperiência,-1,só tradução,teste,False
+igualdad,igualdade,1,cognato,treino,False
+igual,igual,1,cognato,treino,False
+igualitarismo,igualitarismo,1,cognato,treino,False
+iguana,iguana,1,cognato,treino,False
+iluminado,iluminado,1,cognato,treino,False
+ilusión,ilusão,0,falso amigo,treino,True
+ilusión,ilusão,1,cognato,treino,True
+ilusorio,enganador,-1,só tradução,teste,False
+ilustre,célebre,-1,só tradução,teste,False
+imagen,imagem,1,cognato,treino,False
+imaginador,sonhador,-1,só tradução,treino,False
+imaginario,fictício,-1,só tradução,treino,False
+imaginar,pensar,-1,só tradução,teste,False
+imán,imã,1,cognato,treino,False
+imbécil,imbecil,1,cognato,treino,False
+imberbe,imberbe,1,cognato,teste,False
+impaciencia,impaciência,1,cognato,treino,False
+impacto,impacto,1,cognato,treino,False
+impar,ímpar,1,cognato,treino,False
+impecable,impecável,1,cognato,treino,False
+impedido,deficiente,-1,só tradução,treino,False
+impedir,impedir,1,cognato,treino,False
+imperativo,imperativo,1,cognato,treino,False
+imperfecto,imperfeito,1,cognato,treino,False
+imperial,imperial,1,cognato,treino,False
+imperialismo,imperialismo,1,cognato,treino,False
+imperio,império,1,cognato,treino,False
+impersonal,impessoal,1,cognato,treino,False
+implacable,implacável,1,cognato,treino,False
+implacablemente,implacavelmente,1,cognato,treino,False
+implantar,implantar,1,cognato,teste,False
+implante,implante,1,cognato,teste,False
+implementar,implementar,1,cognato,teste,False
+implícito,implícito,1,cognato,treino,False
+implorante,implorante,1,cognato,treino,False
+implorar,suplicar,-1,só tradução,teste,False
+importación,importação,1,cognato,treino,False
+importante,considerável,-1,só tradução,treino,False
+importuno,inoportuno,1,cognato,treino,False
+imposibilidad,impossibilidade,1,cognato,teste,False
+imposible,impossível,1,cognato,treino,False
+impostor,embusteiro,-1,só tradução,treino,False
+impotencia,fraqueza,-1,só tradução,treino,False
+impotente,impotente,1,cognato,teste,False
+impreciso,esboçado,-1,só tradução,teste,False
+impregnar,fecundar,-1,só tradução,treino,False
+imprenta,imprensa,0,falso amigo,treino,False
+impresionante,surpreendente,-1,só tradução,treino,False
+impresionar,impressionar,1,cognato,treino,False
+impresión,pegada,-1,só tradução,treino,False
+impresora,impressora,1,cognato,teste,False
+impresor,tipógrafo,-1,só tradução,treino,False
+impresos,impressos,1,cognato,treino,False
+imprevisible,imprevisível,1,cognato,treino,False
+imprevisión,imprevidência,1,cognato,treino,False
+imprevisto,repentino,-1,só tradução,teste,False
+imprimir,imprimir,1,cognato,treino,False
+improbable,improvável,1,cognato,treino,False
+improductivo,improdutivo,1,cognato,treino,False
+impronunciable,impronunciável,1,cognato,treino,False
+impropiamente,inadequadamente,-1,só tradução,treino,False
+impropio,impróprio,1,cognato,treino,False
+improvisar,improvisar,1,cognato,treino,False
+improviso,imprevisto,-1,só tradução,treino,False
+imprudencia,imprudência,1,cognato,treino,False
+imprudente,descuidado,-1,só tradução,treino,False
+impúdico,indecente,-1,só tradução,treino,False
+impuestos,impostos,1,cognato,treino,False
+impugnable,censurável,-1,só tradução,teste,False
+impugnación,contestação,-1,só tradução,treino,False
+impulsar,impulsionar,1,cognato,treino,False
+impulsivo,impulsivo,1,cognato,treino,False
+impulso,impulso,1,cognato,treino,False
+impune,impune,1,cognato,treino,False
+impunidad,impunidade,1,cognato,treino,False
+impureza,impureza,1,cognato,treino,False
+impuro,impuro,1,cognato,treino,False
+inacabable,interminável,-1,só tradução,teste,False
+inaccesible,inacessível,1,cognato,teste,False
+inacción,inação,-1,só tradução,teste,False
+inaceptable,inaceitável,1,cognato,teste,False
+inactivo,inativo,1,cognato,treino,False
+inadaptación,inadaptação,1,cognato,treino,False
+inadaptado,desajustado,-1,só tradução,treino,False
+inadecuado,inadequado,1,cognato,treino,False
+inadmisible,inadmissível,1,cognato,treino,False
+inadvertido,despercebido,-1,só tradução,treino,False
+inagotable,insaciável,-1,só tradução,treino,False
+inanimado,inanimado,1,cognato,teste,False
+inaplicable,inaplicável,1,cognato,treino,False
+inapropiado,desnecessário,-1,só tradução,treino,False
+inaptitud,inabilidade,-1,só tradução,treino,False
+inarticulado,inarticulado,1,cognato,teste,False
+inatención,desatenção,1,cognato,teste,False
+inauguración,inauguração,1,cognato,treino,False
+inaugurar,inaugurar,1,cognato,treino,False
+incalculable,incalculável,1,cognato,teste,False
+incambiable,imutável,-1,só tradução,treino,False
+incandescencia,incandescência,1,cognato,treino,False
+incandescente,incandescente,1,cognato,treino,False
+incansable,incansável,1,cognato,treino,False
+incapacidad,incapacidade,1,cognato,treino,False
+incapacitado,inválido,-1,só tradução,treino,False
+incapacitar,incapacitar,1,cognato,treino,False
+incapaz,incapaz,1,cognato,teste,False
+incautación,embargo,-1,só tradução,treino,False
+incautar,apreender,-1,só tradução,treino,False
+incauta,trouxa,-1,só tradução,treino,False
+incendiaria,incendiária,1,cognato,treino,False
+incendiar,incendiar,1,cognato,treino,False
+incendiario,incendiário,1,cognato,treino,False
+incensario,incensário,1,cognato,treino,False
+incentivo,incentivo,1,cognato,treino,False
+incertidumbre,suspense,-1,só tradução,treino,False
+incesante,contínuo,-1,só tradução,teste,False
+incesantemente,constantemente,-1,só tradução,treino,False
+incesto,incesto,1,cognato,treino,False
+incestuoso,incestuoso,1,cognato,treino,False
+incidencia,incidência,1,cognato,teste,False
+incidental,incidental,1,cognato,teste,False
+incidente,incidente,1,cognato,treino,False
+incienso,incenso,1,cognato,teste,False
+incierto,incerto,1,cognato,treino,False
+incineración,cremação,-1,só tradução,treino,False
+incinerado,queimado,-1,só tradução,treino,False
+incinerador,incinerador,1,cognato,teste,False
+incinerar,cremar,-1,só tradução,treino,False
+incipiente,espetado,-1,só tradução,treino,False
+incisión,incisão,1,cognato,treino,False
+incisivo,mordaz,-1,só tradução,treino,False
+incitar,instigar,-1,só tradução,treino,False
+incivilidad,incivilidade,1,cognato,treino,False
+incivilizado,incivilizado,1,cognato,teste,False
+inclemencia,inclemência,1,cognato,teste,False
+inclemente,inclemente,1,cognato,treino,False
+inclinación,inclinação,1,cognato,treino,False
+inclinado,inclinado,1,cognato,treino,False
+incluido,incluído,1,cognato,treino,False
+incluir,incluir,1,cognato,teste,False
+inclusión,inclusão,1,cognato,treino,False
+incluyendo,incluindo,1,cognato,treino,False
+incógnito,incógnito,1,cognato,treino,False
+incoloro,acromático,-1,só tradução,treino,False
+incombustible,incombustível,1,cognato,treino,False
+incomible,incomível,1,cognato,treino,False
+incomodar,abordar,-1,só tradução,treino,False
+incomodidad,dificuldade,-1,só tradução,treino,False
+incómodo,desconfortável,-1,só tradução,treino,False
+incomparable,incomparável,1,cognato,treino,False
+incompatibilidad,incompatibilidade,1,cognato,treino,False
+incompatible,incompatível,1,cognato,treino,False
+incompetencia,incompetência,1,cognato,treino,False
+incompetente,incompetente,1,cognato,treino,False
+incompleto,incompleto,1,cognato,treino,False
+incomprensión,incompreensão,1,cognato,treino,False
+inconcebible,inconcebível,1,cognato,treino,False
+inconciliable,irreconciliável,1,cognato,teste,False
+inconcluyente,inconclusivo,-1,só tradução,teste,False
+incondicional,incondicional,1,cognato,treino,False
+inconexo,inconsistente,-1,só tradução,treino,False
+incongruencia,incongruência,1,cognato,treino,False
+incongruente,impróprio,-1,só tradução,treino,False
+inconmensurable,incomensurável,1,cognato,treino,False
+inconsciente,inconsciente,1,cognato,teste,False
+inconsecuencia,inconsistência,-1,só tradução,treino,False
+inconsecuente,inconsequente,1,cognato,treino,False
+inconsiderado,inconsiderado,1,cognato,treino,False
+inconsistencia,inconsistência,1,cognato,treino,False
+inconsistente,inconsistente,1,cognato,treino,False
+inconsolable,magoado,-1,só tradução,treino,False
+inconstancia,insegurança,-1,só tradução,treino,False
+inconstante,mutável,-1,só tradução,treino,False
+incontable,incontável,1,cognato,teste,False
+incontaminado,limpo,-1,só tradução,treino,False
+incontenible,irreprimível,-1,só tradução,treino,False
+incontinencia,incontinência,1,cognato,treino,False
+incontinente,incontinente,1,cognato,treino,False
+inconveniente,inconveniente,1,cognato,treino,False
+incorporación,incorporação,1,cognato,treino,False
+incorporar,incorporar,1,cognato,teste,False
+incorrecto,errado,-1,só tradução,teste,False
+incorruptible,incorruptível,1,cognato,treino,False
+incrédula,incrédula,1,cognato,treino,False
+incredulidad,descrença,-1,só tradução,treino,False
+incrédulo,incrédulo,1,cognato,treino,False
+increíble,inacreditável,-1,só tradução,treino,False
+incrementar,aumentar,-1,só tradução,teste,False
+incremento,aumento,-1,só tradução,treino,False
+incriminación,incriminação,1,cognato,treino,False
+incriminar,acusar,-1,só tradução,teste,False
+incriminatorio,condenatório,-1,só tradução,treino,False
+incrustaciones,crosta,-1,só tradução,treino,False
+incrustación,incrustação,1,cognato,treino,False
+incrustado,incrustado,1,cognato,treino,False
+incrustar,engastar,-1,só tradução,treino,False
+incubación,incubação,1,cognato,treino,False
+incubadora,incubadora,1,cognato,teste,False
+incubar,incubar,1,cognato,treino,False
+incuestionable,inquestionável,1,cognato,treino,False
+inculcación,persuasão,-1,só tradução,treino,False
+inculcar,inculcar,1,cognato,treino,False
+inculpar,acusar,-1,só tradução,treino,False
+inculta,ignorante,-1,só tradução,treino,False
+inculto,desinformado,-1,só tradução,teste,False
+incultura,rudeza,-1,só tradução,treino,False
+incumplimiento,inexecução,-1,só tradução,treino,False
+incurable,incurável,1,cognato,treino,False
+incuria,negligência,-1,só tradução,teste,False
+incurrir,suscitar,-1,só tradução,treino,False
+incursión,incursão,1,cognato,teste,False
+indagar,investigar,-1,só tradução,teste,False
+indebido,indevido,1,cognato,teste,False
+indecencia,indecência,1,cognato,treino,False
+indecente,indecente,1,cognato,treino,False
+indecisión,dilema,-1,só tradução,treino,False
+indecoro,indecoro,1,cognato,teste,False
+indecoroso,indecoroso,1,cognato,treino,False
+indefendible,insustentável,-1,só tradução,treino,False
+indefenso,desprotegido,-1,só tradução,treino,False
+indefinible,indefinível,1,cognato,treino,False
+indefinidamente,infinitamente,1,cognato,treino,False
+indefinido,indefinido,1,cognato,treino,False
+indeleble,indelével,1,cognato,teste,False
+indemnización,indenização,1,cognato,treino,False
+indemnizado,compensado,-1,só tradução,treino,False
+indemnizar,compensar,-1,só tradução,teste,False
+independencia,independência,1,cognato,treino,False
+independiente,independente,1,cognato,treino,False
+indescifrable,indecifrável,1,cognato,teste,False
+indescriptible,indescritível,1,cognato,treino,False
+indeseable,indesejável,1,cognato,treino,False
+indestructible,indestrutível,1,cognato,treino,False
+indeterminado,indeterminado,1,cognato,treino,False
+indexación,indexação,1,cognato,treino,False
+indexado,indexado,1,cognato,treino,False
+india,índia,1,cognato,treino,False
+indicación,indicação,1,cognato,treino,False
+indicado,indicado,1,cognato,teste,False
+indicador,indicador,1,cognato,treino,False
+indicar,marcar,-1,só tradução,teste,False
+indicativo,indicativo,1,cognato,treino,False
+índice,índice,1,cognato,treino,False
+indicio,traço,-1,só tradução,treino,False
+indiferencia,apatia,-1,só tradução,treino,False
+indiferente,impassível,-1,só tradução,treino,False
+indigencia,miséria,-1,só tradução,treino,False
+indigente,necessitado,-1,só tradução,treino,False
+indigestión,indigestão,1,cognato,treino,False
+indigesto,indigesto,1,cognato,teste,False
+indignación,indignação,1,cognato,treino,False
+indignado,indignado,1,cognato,treino,False
+indignidad,indignidade,1,cognato,treino,False
+indigno,indigno,1,cognato,teste,False
+índigo,índigo,1,cognato,teste,False
+indio,indígena,-1,só tradução,teste,False
+indirecta,insinuação,-1,só tradução,treino,False
+indirecto,indireto,1,cognato,treino,False
+indiscernible,indiscernível,1,cognato,teste,False
+indisciplinado,indisciplinado,1,cognato,treino,False
+indisciplina,indisciplina,1,cognato,treino,False
+indiscreción,indiscrição,1,cognato,treino,False
+indiscreto,indiscreto,1,cognato,treino,False
+indiscutible,incontroversível,-1,só tradução,treino,False
+indiscutiblemente,irrefutavelmente,-1,só tradução,treino,False
+indisoluble,indissolúvel,1,cognato,treino,False
+indisposición,indisposição,1,cognato,teste,False
+indispuesto,indisposto,1,cognato,treino,False
+indistinguible,indistinguível,1,cognato,treino,False
+individualidad,individualidade,1,cognato,treino,False
+individual,individual,1,cognato,treino,False
+individualismo,individualismo,1,cognato,treino,False
+individualista,individualista,1,cognato,treino,False
+individualizar,individualizar,1,cognato,teste,False
+individualmente,individualmente,1,cognato,teste,False
+individuo,indivíduo,1,cognato,treino,False
+indivisible,indivisível,1,cognato,treino,False
+indócil,indócil,1,cognato,treino,False
+indomable,indomável,1,cognato,treino,False
+indómito,indomável,-1,só tradução,treino,False
+inducir,induzir,1,cognato,teste,False
+inductivo,indutivo,1,cognato,treino,False
+indudable,absoluto,-1,só tradução,treino,False
+indulgencia,indulgência,1,cognato,treino,False
+indulgente,clemente,-1,só tradução,treino,False
+indultar,perdoar,-1,só tradução,treino,False
+indulto,perdão,-1,só tradução,treino,False
+industria,indústria,1,cognato,treino,False
+industrial,industrial,1,cognato,treino,False
+industrialismo,industrialismo,1,cognato,treino,False
+industrialización,industrialização,1,cognato,treino,False
+industrializar,industrializar,1,cognato,treino,False
+ineducable,ineducável,1,cognato,treino,False
+inefable,inefável,1,cognato,treino,False
+ineficacia,ineficácia,1,cognato,treino,False
+ineficaz,ineficaz,1,cognato,teste,False
+ineludible,inevitável,-1,só tradução,treino,False
+inenarrable,indizível,-1,só tradução,treino,False
+inepto,inepto,1,cognato,treino,False
+inercia,inércia,1,cognato,treino,False
+inerte,inerte,1,cognato,treino,False
+informe,informe,0,falso amigo,treino,False
+iniciamos,iniciamos,1,cognato,treino,False
+inversión,inversão,0,falso amigo,treino,True
+inversión,investimento,-1,só tradução,treino,False
+jefes,chefes,1,cognato,teste,False
+jornal,jornal,0,falso amigo,treino,False
+joven,jovem,1,cognato,treino,False
+jugar,jogar,0,falso amigo,treino,False
+julio,julho,1,cognato,treino,False
+junio,junho,1,cognato,teste,False
+juro,juro,0,falso amigo,teste,False
+laborales,trabalhistas,-1,só tradução,treino,False
+ladrillo,ladrilho,0,falso amigo,treino,False
+la,lã,0,falso amigo,teste,False
+largo,comprido,-1,só tradução,treino,False
+largo,largo,0,falso amigo,treino,False
+largura,comprimento,-1,só tradução,teste,False
+lastimar,lastimar,0,falso amigo,treino,False
+lata,lata,0,falso amigo,treino,True
+lavado,lavagem,1,cognato,treino,False
+lejos,longe,-1,só tradução,treino,False
+lentilla,lentilha,0,falso amigo,treino,False
+levantar,levantar,0,falso amigo,treino,False
+leyendas,legendas,0,falso amigo,treino,False
+lienzo,lenço,0,falso amigo,teste,False
+ligar,ligar,0,falso amigo,teste,False
+lista,lista,0,falso amigo,treino,True
+lleno,cheio,-1,só tradução,treino,False
+lograr,lograr,0,falso amigo,treino,True
+lograr,obter,-1,só tradução,treino,False
+logro,logro,0,falso amigo,treino,False
+longitud,longitude,0,falso amigo,treino,False
+luego,logo,0,falso amigo,teste,False
+maestro,maestro,0,falso amigo,treino,False
+maíz,mais,0,falso amigo,teste,False
+mala,mala,0,falso amigo,treino,False
+mallado,malhado,0,falso amigo,treino,False
+manco,manco,0,falso amigo,treino,False
+manteca,manteiga,0,falso amigo,treino,False
+marco,âmbito,-1,só tradução,treino,False
+marco,marco,0,falso amigo,treino,False
+mariposa,borboleta,-1,só tradução,treino,False
+mariposa,mariposa,1,cognato,treino,False
+marzo,março,1,cognato,treino,False
+masa,massa,0,falso amigo,treino,False
+más,mais,1,cognato,treino,False
+más,mas,0,falso amigo,treino,False
+mayo,maio,1,cognato,treino,False
+mayor,maior,0,falso amigo,treino,False
+mayor,maior,1,cognato,treino,False
+mecedor,baloiço,-1,só tradução,treino,False
+mecedor,balouço,-1,só tradução,treino,False
+medio,meio,1,cognato,treino,False
+mejorar,melhorar,1,cognato,treino,False
+menos,menos,1,cognato,treino,False
+menudo,miúdo,0,falso amigo,treino,False
+menú,ementa,-1,só tradução,teste,False
+mercería,mercearia,0,falso amigo,treino,False
+mermelada,marmelada,0,falso amigo,teste,False
+mientras,enquanto,-1,só tradução,teste,False
+mola,mola,0,falso amigo,treino,False
+morada,casa,-1,só tradução,teste,False
+morado,roxo,-1,só tradução,treino,False
+morar,morar,1,cognato,treino,False
+morir,morrer,1,cognato,teste,False
+morriña,morrinha,0,falso amigo,teste,False
+mota,mota,0,falso amigo,treino,False
+motorista,motorista,0,falso amigo,teste,False
+muela,dente,-1,só tradução,treino,False
+muestras,amostras,-1,só tradução,treino,False
+muy,muito,1,cognato,treino,False
+nada,nada,1,cognato,treino,False
+nadie,ninguém,-1,só tradução,treino,False
+naturaleza,natureza,1,cognato,teste,False
+neto,neto,0,falso amigo,treino,False
+nido,ninho,-1,só tradução,treino,False
+niegan,negam,1,cognato,treino,False
+niña,criança,-1,só tradução,treino,False
+niño,criança,-1,só tradução,teste,False
+niño,menino,-1,só tradução,teste,False
+niño,ninho,0,falso amigo,treino,False
+nosso,nuestro,-1,só tradução,treino,False
+nota,nota,0,falso amigo,treino,False
+noviembre,novembro,1,cognato,treino,False
+novio,noivo,0,falso amigo,treino,False
+nuevo,novo,1,cognato,treino,False
+nuevos,novos,1,cognato,treino,False
+octubre,outubro,1,cognato,teste,False
+oferta,oferta,0,falso amigo,treino,True
+oficina,oficina,0,falso amigo,treino,False
+ofrece,oferece,1,cognato,treino,False
+ofrecer,oferecer,0,falso amigo,treino,False
+oir,ouvir,1,cognato,teste,False
+olor,cheiro,-1,só tradução,treino,False
+olor,odor,-1,só tradução,treino,False
+olvidar,esquecer,-1,só tradução,treino,False
+oso,osso,0,falso amigo,treino,False
+otorgar,dar,-1,só tradução,treino,False
+padre,padre,0,falso amigo,treino,False
+padrón,padrão,0,falso amigo,teste,True
+palco,palco,0,falso amigo,treino,False
+pantano,pântano,0,falso amigo,treino,True
+paquete,paquete,0,falso amigo,treino,False
+pareja,parelha,0,falso amigo,teste,False
+pascua,páscoa,0,falso amigo,teste,False
+pascuas,páscoa,0,falso amigo,teste,False
+paseo,passeio,0,falso amigo,treino,False
+pasta,massa,-1,só tradução,treino,False
+pasta,pasta,0,falso amigo,treino,False
+pastel,pastel,0,falso amigo,treino,True
+patera,pateira,0,falso amigo,treino,False
+patrón,patrão,0,falso amigo,treino,False
+pazo,paço,0,falso amigo,treino,False
+pegada,pegada,0,falso amigo,teste,False
+pega,pega,0,falso amigo,treino,False
+pegar,pegar,0,falso amigo,teste,False
+pelicula,filme,-1,só tradução,teste,False
+pelo,pelo,0,falso amigo,treino,False
+pensar,achar,-1,só tradução,teste,False
+peña,pena,0,falso amigo,treino,True
+pequeño,pequeno,1,cognato,treino,False
+perdigón,perdigão,0,falso amigo,treino,False
+perdón,perdão,1,cognato,treino,False
+pero,mas,-1,só tradução,treino,False
+perro,cão,-1,só tradução,teste,False
+pescado,pescado,0,falso amigo,treino,False
+pescuezo,pescoço,0,falso amigo,teste,False
+pez,pez,0,falso amigo,treino,False
+pila,pila,0,falso amigo,treino,False
+pillar,pilhar,0,falso amigo,treino,True
+pipa,pipa,0,falso amigo,treino,False
+planta,planta,0,falso amigo,treino,True
+platea,plateia,0,falso amigo,teste,True
+población,população,0,falso amigo,teste,False
+poco,pouco,1,cognato,treino,False
+político,político,1,cognato,treino,False
+pollo,frango,-1,só tradução,treino,False
+polvo,polvo,0,falso amigo,treino,False
+porciones,porções,1,cognato,treino,False
+pose,posse,0,falso amigo,treino,False
+prejuicio,prejuízo,0,falso amigo,treino,False
+prenda,prenda,0,falso amigo,treino,False
+prensa,prensa,0,falso amigo,treino,True
+presa,presa,0,falso amigo,treino,True
+presentan,apresentam,1,cognato,treino,False
+presiones,pressões,1,cognato,teste,False
+prestar,prestar,0,falso amigo,teste,True
+presunto,presunto,0,falso amigo,treino,False
+presupuesto,pressuposto,0,falso amigo,treino,False
+primero,primeiro,1,cognato,treino,False
+procura,procura,0,falso amigo,treino,False
+procurar,procurar,0,falso amigo,treino,True
+profundizar,aprofundizar,1,cognato,treino,False
+progreso,progresso,1,cognato,teste,False
+pronto,pronto,0,falso amigo,treino,False
+propina,propina,0,falso amigo,treino,False
+proveedor,provedor,0,falso amigo,treino,False
+pueblos,povos,-1,só tradução,treino,False
+puede,pode,1,cognato,treino,False
+puente,poente,0,falso amigo,treino,False
+puto,puto,0,falso amigo,treino,False
+quedar,ficar,-1,só tradução,treino,False
+querer,querer,1,cognato,teste,False
+quinta,quinta,0,falso amigo,treino,False
+rabo,rabo,0,falso amigo,teste,False
+rancho,rancho,0,falso amigo,treino,True
+raro,raro,0,falso amigo,treino,True
+rasgo,rasgo,0,falso amigo,treino,False
+rato,rato,0,falso amigo,treino,False
+reconocidas,reconhecidas,1,cognato,treino,False
+recordar,lembrar,-1,só tradução,treino,False
+recordar,recordar,1,cognato,treino,False
+redondeo,arredondamento,-1,só tradução,treino,False
+reforma,reforma,0,falso amigo,treino,True
+regalo,prenda,-1,só tradução,treino,False
+regalo,regalo,0,falso amigo,treino,True
+remanente,remanescente,1,cognato,teste,False
+reparar,reparar,0,falso amigo,treino,True
+requiere,requer,1,cognato,treino,False
+requiere,requer,1,cognato,treino,False
+respeto,respeito,1,cognato,treino,False
+retos,desafios,-1,só tradução,treino,False
+riesgos,riscos,1,cognato,treino,False
+roble,carvalho,-1,só tradução,treino,False
+roca,roca,0,falso amigo,treino,False
+rocha,rocha,0,falso amigo,treino,False
+rodilla,rodilha,0,falso amigo,treino,True
+rojo,roxo,0,falso amigo,treino,False
+rojo,vermelho,-1,só tradução,treino,False
+romance,romance,0,falso amigo,treino,False
+rombo,rombo,0,falso amigo,treino,False
+romero,alecrim,-1,só tradução,treino,False
+roña,ronha,0,falso amigo,teste,False
+rubio,ruivo,0,falso amigo,treino,False
+rumbo,rombo,0,falso amigo,treino,False
+salada,salada,0,falso amigo,treino,False
+salsa,salsa,0,falso amigo,treino,False
+sano,saúdavel,-1,só tradução,treino,False
+saque,saque,0,falso amigo,treino,True
+saya,saia,1,cognato,teste,False
+seguridad,segurança,1,cognato,treino,False
+sepa,cepa,0,falso amigo,treino,False
+septiembre,setembro,1,cognato,treino,False
+seta,seta,0,falso amigo,teste,False
+severo,serio,-1,só tradução,treino,False
+siglo,século,-1,só tradução,treino,False
+siguiente,seguinte,1,cognato,treino,False
+silla,silha,0,falso amigo,treino,False
+sobre,envelope,-1,só tradução,treino,False
+sobremesa,sobremesa,0,falso amigo,teste,False
+solicitud,solicitude,0,falso amigo,treino,True
+sopa,sopa,1,cognato,teste,False
+sostenible,sustentável,-1,só tradução,teste,False
+sostenidos,constantes,-1,só tradução,treino,False
+sótano,sótão,0,falso amigo,treino,False
+subasta,leilão,-1,só tradução,treino,False
+subrayamos,sublinhamos,-1,só tradução,treino,False
+suceso,sucesso,0,falso amigo,treino,False
+sucio,sujo,-1,só tradução,treino,False
+sueño,sonho,0,falso amigo,treino,False
+sueño,sono,0,falso amigo,teste,False
+suerte,sorte,1,cognato,treino,False
+sufrir,sofrer,1,cognato,treino,False
+sumirse,sumir-se,0,falso amigo,treino,False
+suscrita,assinada,-1,só tradução,teste,False
+suyo,sujo,0,falso amigo,treino,False
+tablado,palco,-1,só tradução,treino,False
+tacaño,tacanho,0,falso amigo,treino,False
+taller,talher,0,falso amigo,treino,False
+tamaño,dimenções,-1,só tradução,treino,False
+también,também,1,cognato,teste,False
+tanto,tanto,1,cognato,treino,False
+tapa,tapa,0,falso amigo,treino,False
+tapete,tapete,0,falso amigo,treino,False
+tarea,tareia,0,falso amigo,treino,False
+tarta,tarte,0,falso amigo,treino,False
+tasa,taça,0,falso amigo,teste,False
+taza,taça,0,falso amigo,treino,False
+té,chá,-1,só tradução,teste,False
+teléfono,telefone,1,cognato,teste,False
+templar,temperar,0,falso amigo,treino,False
+temprano,cedo,-1,só tradução,treino,False
+termo,termo,0,falso amigo,treino,False
+texto,texto,1,cognato,treino,False
+tiempo,tempo,1,cognato,teste,False
+tienda,loja,-1,só tradução,treino,False
+tienda,tenda,1,cognato,treino,False
+tío,tio,0,falso amigo,teste,False
+tipografía,tipografia,0,falso amigo,treino,False
+tirar,tirar,0,falso amigo,treino,False
+toalla,toalha,0,falso amigo,treino,False
+todavía,ainda,-1,só tradução,treino,False
+todavía,todavia,0,falso amigo,teste,False
+todos,todos,1,cognato,treino,False
+todo,tudo,1,cognato,treino,False
+toro,toro,0,falso amigo,treino,False
+torta,torta,0,falso amigo,treino,False
+torta,torta,0,falso amigo,treino,False
+traído,traído,0,falso amigo,treino,False
+trama,teia,-1,só tradução,treino,False
+trampa,trampa,0,falso amigo,treino,False
+trascental,empreendimento,-1,só tradução,treino,False
+traste,traste,0,falso amigo,treino,False
+tren,comboio,-1,só tradução,treino,False
+trompa,trompa,0,falso amigo,teste,False
+tuerto,torto,0,falso amigo,treino,False
+último,último,1,cognato,treino,False
+vacio,vazio,1,cognato,treino,False
+vaga,vaga,0,falso amigo,treino,False
+vago,vago,0,falso amigo,treino,False
+vajilla,vasilha,0,falso amigo,treino,False
+valla,vala,0,falso amigo,treino,False
+valla,valha,0,falso amigo,treino,False
+vaso,vaso,0,falso amigo,treino,False
+venda,venda,0,falso amigo,treino,False
+venganza,vingança,1,cognato,treino,False
+venga,vinga,1,cognato,treino,False
+ventana,janela,-1,só tradução,teste,False
+viejo,velho,-1,só tradução,treino,False
+viola,viola,0,falso amigo,treino,False
+vivienda,casa,-1,só tradução,treino,False
+vivir,viver,1,cognato,teste,False
+voluntad,vontade,-1,só tradução,teste,False
+volver,voltar,-1,só tradução,treino,False
+vulgar,vulgar,0,falso amigo,treino,False
+vulnerables,vulneráveis,1,cognato,teste,False
+zanja,zanga,0,falso amigo,treino,False
+zurdo,surdo,0,falso amigo,treino,False
+zurrar,zurrar,0,falso amigo,treino,False

@@ -1,0 +1,386 @@
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Parecidas, mas não iguais: minerando falsos amigos português-espanhol com embeddings multilíngues},
+  pdfauthor={Paulo Sebastian Rojo Pinedo}}
+
+\graphicspath{{../../results/figures/}}
+\newcommand{\pt}[1]{\textit{#1}}
+
+\begin{document}
+
+\title{Parecidas, mas não iguais: minerando falsos amigos\\português--espanhol com embeddings multilíngues}
+
+\author{\IEEEauthorblockN{Paulo Sebastian Rojo Pinedo}
+\IEEEauthorblockA{Instituto de Ciências Matemáticas e de Computação (ICMC)\\
+Universidade de São Paulo, São Carlos, Brasil}}
+
+\maketitle
+
+\begin{abstract}
+Falsos amigos são pares de palavras de grafia parecida e significado diferente, como o espanhol
+\pt{exquisito} (``delicioso'') e o português \pt{esquisito} (``estranho''). Investigamos se embeddings
+multilíngues de frase (LaBSE) detectam falsos amigos espanhol--português melhor que embeddings
+estáticos alinhados (MUSE). Reimplementamos o método de Castro et al.\ (2018) sobre vetores MUSE, que
+atinge 83\% de acurácia, e comparamos no mesmo protocolo quatro representações: grafia, contagem de
+contexto com PPMI, LaBSE da palavra isolada e LaBSE da palavra em contexto. O LaBSE fica entre 69\% e
+71\%, significativamente abaixo do MUSE (McNemar, $p<0{,}0001$), e combiná-lo ao MUSE não traz ganho
+significativo. O LaBSE comprime quase todos os pares de grafia parecida perto de cosseno 1. Aplicamos
+então o classificador a 41.527 pares de grafia parecida extraídos da Wikipedia. A validação manual de
+uma amostra cega de 100 candidatos estima precisão de 44\% (60\% contando os parciais) entre os pares
+de grafia idêntica e de 94\% entre os de grafia diferente. A análise de erros mostra que a maior parte
+dos erros restantes do baseline são falsos amigos parciais da própria lista anotada, que nenhuma
+representação distribucional separa.
+\end{abstract}
+
+\begin{IEEEkeywords}
+falsos amigos, cognatos, embeddings multilíngues, LaBSE, MUSE, PPMI, mineração de texto
+\end{IEEEkeywords}
+
+\section{Introdução}
+
+Português e espanhol compartilham grande parte do léxico, e cerca de 20\% dos cognatos entre as duas
+línguas são falsos amigos~\cite{sepulveda2011}. Pares como \pt{embarazada}/\pt{embaraçada}
+(``grávida''/``constrangida''), \pt{polvo} (``pó''/``animal marinho'') ou \pt{oficina}
+(``escritório''/``ateliê'') enganam estudantes, tradutores e sistemas de tradução automática. As listas
+de falsos amigos usadas no ensino e em dicionários são feitas à mão e cobrem poucas centenas de pares.
+
+Decidir se um par é falso amigo é um problema de mineração de texto: a grafia não traz a resposta, e o
+sinal está no \emph{uso} das palavras em texto. Castro et al.~\cite{castro2018} mostraram que
+embeddings de palavra alinhados entre línguas capturam esse uso. Desde então, embeddings multilíngues
+de frase treinados com pares de tradução, como o LaBSE~\cite{feng2022}, tornaram-se o estado da arte
+em recuperação cross-lingual. Este trabalho pergunta: \emph{o LaBSE detecta falsos amigos
+espanhol--português melhor que embeddings estáticos alinhados (MUSE)?}
+
+As contribuições são:
+\begin{enumerate}
+\item uma comparação controlada de três gerações de representação (contagem com PPMI, embeddings
+  estáticos alinhados e embeddings de frase) para falsos amigos ES--PT, no mesmo protocolo, com
+  teste de significância e um controle para o tamanho do vocabulário;
+\item a mineração de 11.605 candidatos na Wikipedia, com precisão estimada por validação manual cega;
+\item uma análise de erros guiada por palavras de contexto interpretáveis, que localiza o teto de
+  desempenho nos falsos amigos parciais da lista anotada.
+\end{enumerate}
+
+\section{Trabalhos relacionados}
+
+Sepúlveda Torres e Aluísio~\cite{sepulveda2011} criaram a lista anotada ES--PT usada aqui e
+classificaram os pares com medidas ortográficas. Mitkov et al.~\cite{mitkov2007} extraíram cognatos e
+falsos amigos de corpora comparáveis com medidas distribucionais. Castro et al.~\cite{castro2018}
+propuseram o método de referência: word2vec treinado na Wikipedia de cada língua, uma transformação
+linear entre os espaços~\cite{mikolov2013} e três features por par, com 77,28\% de acurácia e 97,91\% de
+cobertura.
+
+Do lado das representações, a contagem de contexto ponderada por PMI~\cite{church1990}, traduzida entre
+línguas por um dicionário bilíngue~\cite{fung1998,rapp1999}, é a abordagem clássica para comparar
+palavras em corpora não paralelos. Os embeddings estáticos fastText~\cite{bojanowski2017}, alinhados
+entre línguas pelo MUSE~\cite{conneau2018}, equivalem a uma fatoração implícita da matriz
+PMI~\cite{levy2014}. Por fim, LASER~\cite{artetxe2019} e LaBSE~\cite{feng2022} são codificadores de
+frase multilíngues treinados com pares de tradução.
+
+\section{Dados}
+
+\textbf{Lista anotada.} Usamos a lista de Sepúlveda e Aluísio~\cite{sepulveda2011}: 718 pares binários
+(338 cognatos e 380 falsos amigos; 713 únicos), com o split oficial de treino e teste.
+
+\textbf{Embeddings.} Vetores fastText alinhados do MUSE (200 mil palavras e 300 dimensões por língua)
+e o LaBSE (768 dimensões).
+
+\textbf{Corpora.} Uma amostra de 1 milhão de frases da Wikipedia 2021 em cada língua, da Leipzig
+Corpora Collection~\cite{goldhahn2012} (20,4 e 18,3 milhões de tokens). O dicionário bilíngue do MUSE
+(cerca de 107 mil pares) traduz as dimensões de contexto, e o Tatoeba ES--PT do
+OPUS~\cite{tiedemann2012} avalia a recuperação de frases.
+
+\textbf{Análise exploratória.} A grafia aponta para o lado errado: os falsos amigos da lista têm grafia
+\emph{mais} parecida que os cognatos (similaridade de edição média de 0,89 contra 0,83; 52\% têm grafia
+idêntica, contra 36\%). O significado separa as classes: o cosseno MUSE médio é 0,72 nos cognatos e
+0,46 nos falsos amigos.
+
+\section{Método}
+
+\subsection{Representações}
+
+\begin{itemize}
+\item \textbf{Grafia:} similaridade de Levenshtein normalizada.
+\item \textbf{BoW + PPMI:} coocorrência numa janela de $\pm5$ palavras, sem cruzar frases, ponderada por
+  PPMI com suavização $\alpha=0{,}75$. Cada palavra de contexto espanhola é levada à sua tradução
+  portuguesa mais frequente pelo dicionário MUSE, do qual retiramos antes todos os pares com palavras da
+  lista avaliada, para evitar vazamento. O espaço resultante tem 13.352 dimensões, cada uma uma palavra
+  portuguesa.
+\item \textbf{MUSE:} os vetores alinhados usados como estão. Uma transformação linear aprendida com um
+  léxico bilíngue piorou o resultado (79,7\% contra 83,3\%).
+\item \textbf{LaBSE palavra:} a palavra isolada codificada pelo LaBSE.
+\item \textbf{LaBSE contexto:} a média dos embeddings LaBSE de até 16 frases da Wikipedia que contêm a
+  palavra.
+\end{itemize}
+
+\subsection{Features e classificação}
+
+Para cada representação calculamos as três features de Castro et al.~\cite{castro2018}:
+\begin{itemize}
+\item a distância de cosseno entre a palavra espanhola e a portuguesa;
+\item a posição da palavra portuguesa no ranking de vizinhos da espanhola num vocabulário português;
+\item a soma das distâncias da palavra espanhola aos seus cinco vizinhos mais próximos.
+\end{itemize}
+Os classificadores são SVM com kernel RBF e regressão logística, com padronização das features.
+
+Todas as representações são avaliadas nos mesmos 584 pares (280 cognatos e 304 falsos amigos): os
+pares cujas duas palavras estão no MUSE e aparecem ao menos cinco vezes na amostra da Wikipedia de cada
+língua. A avaliação é por validação cruzada estratificada de 5 folds (semente 42). Comparamos cada
+modelo ao baseline com o teste exato de McNemar sobre as predições fora do fold. Como controle,
+avaliamos o LaBSE palavra com o vocabulário de comparação restrito às palavras da lista, para separar
+o efeito do contexto do efeito do tamanho do vocabulário.
+
+\subsection{Mineração e validação}
+
+\begin{enumerate}
+\item \textbf{Vocabulário:} as 30 mil palavras mais frequentes de cada Wikipedia com ao menos quatro
+  letras e presentes no MUSE.
+\item \textbf{Pares de grafia parecida:} similaridade de edição $\geq 0{,}8$, excluídos os pares da
+  lista anotada.
+\item \textbf{Classificação:} features MUSE e grafia com regressão logística, treinada nos 636 pares
+  anotados cobertos pelo MUSE.
+\item \textbf{Agrupamento:}
+  \begin{itemize}
+  \item mantemos um candidato por palavra espanhola e por palavra portuguesa;
+  \item retiramos nomes próprios, isto é, palavras com mais de 50\% das ocorrências com maiúscula fora
+    do início da frase;
+  \item separamos os pares de grafia idêntica e diferente.
+  \end{itemize}
+\end{enumerate}
+
+Para a validação, sorteamos 50 pares entre os 250 mais prováveis de cada grupo. Os pares foram
+apresentados em ordem aleatória, sem a probabilidade do modelo, com as palavras de contexto do BoW e
+uma frase de exemplo de cada língua. Um falante nativo de espanhol os rotulou como \emph{falso amigo}
+(nenhum sentido principal em comum), \emph{parcial} (um sentido em comum e outro diferente),
+\emph{cognato} ou \emph{erro}. Reportamos a precisão estrita (só falsos amigos) e a ampla (somando os
+parciais), com intervalos de Wilson a 95\%.
+
+\section{Resultados}
+
+\subsection{Baseline e recuperação}
+
+O método de Castro sobre MUSE alcança 83,3\% $\pm$ 2,7 de acurácia em 5 folds (636 pares cobertos) e
+85,0\% no split oficial. O valor fica acima dos 77,28\% do artigo original, mas não é diretamente
+comparável, porque a cobertura e os vetores são diferentes. A grafia sozinha dá 58,0\%, contra 52,7\%
+da classe majoritária.
+
+Na recuperação, o LaBSE é muito superior para frases (99,1\% de P@1 no Tatoeba, contra 77--81\% do
+MUSE). Para palavras isoladas, porém, ele perde: 77,3\% contra 81,1\% de P@1 na tradução ES$\to$PT, e
+49,0\% contra 73,2\% quando a tradução tem grafia diferente. Sozinho, o LaBSE se apoia nas subpalavras
+compartilhadas, o que antecipava o risco para a hipótese.
+
+\subsection{Classificação}
+
+\begin{table}[t]
+\centering
+\caption{Acurácia em validação cruzada de 5 folds sobre os mesmos 584 pares e teste de McNemar contra o
+MUSE (SVM).}
+\label{tab:cv}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Features & SVM & Reg.\ log. & McNemar \\
+\midrule
+Só grafia & 58,6 & 57,4 & --- \\
+BoW + PPMI & 68,2 & 68,2 & $<0{,}0001$ \\
+LaBSE palavra & 69,0 & 68,3 & $<0{,}0001$ \\
+\quad controle (vocab.\ da lista) & 71,4 & 69,9 & --- \\
+LaBSE contexto & 71,2 & 71,8 & $<0{,}0001$ \\
+\textbf{MUSE (baseline)} & \textbf{82,9} & \textbf{83,4} & --- \\
+MUSE + LaBSE contexto & 82,0 & 82,7 & 0,18 \\
+MUSE + BoW + PPMI & 82,9 & 83,6 & --- \\
+Todas + grafia & 84,3 & 84,6 & 0,30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fase2_acuracia.png}
+\caption{Acurácia por representação (SVM, 5 folds, intervalo de 95\%). A linha tracejada é a classe
+majoritária.}
+\label{fig:acc}
+\end{figure}
+
+A Tabela~\ref{tab:cv} e a Fig.~\ref{fig:acc} mostram que todas as alternativas isoladas são
+significativamente piores que o MUSE. O LaBSE fica 12 a 14 pontos abaixo dele, com a palavra isolada
+ou em contexto. Somar o LaBSE ao MUSE não melhora o resultado (82,0\%, $p=0{,}18$), e o melhor modelo,
+com todas as features e a grafia, ganha 1,4 ponto sem significância ($p=0{,}30$). O split oficial
+confirma a ordem: MUSE 84,3\%, LaBSE contexto 74,1\% e todas as features 87,0\% (SVM). Avaliado nos 713
+pares, sem a restrição de cobertura do MUSE, o LaBSE obtém 68,2\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fase2_cosseno.png}
+\caption{Cosseno médio entre a palavra espanhola e a portuguesa, por classe.}
+\label{fig:cos}
+\end{figure}
+
+\textbf{Por que o LaBSE perde.} A Fig.~\ref{fig:cos} mostra que o LaBSE comprime tudo perto de cosseno
+1. A diferença média entre cognatos e falsos amigos é de 0,073 com a palavra isolada e de 0,055 com o
+contexto, contra 0,257 no MUSE. Com a palavra isolada, as subpalavras compartilhadas dominam: \pt{polvo}
+e \pt{polvo} recebem vetores quase iguais. Com o contexto, a média de frases capta o \emph{tema} das
+frases (biografia, geografia, esporte), que é parecido nas duas Wikipedias, e não o sentido da palavra.
+O controle confirma essa leitura: o LaBSE palavra com o vocabulário da lista (71,4\%) chega ao nível do
+LaBSE com contexto (71,2\%), então o ganho aparente do contexto vem do tamanho do vocabulário de
+comparação.
+
+\textbf{Interpretabilidade.} O BoW + PPMI perde em acurácia, mas é o único modelo cujas dimensões são
+palavras. A Tabela~\ref{tab:bow} mostra os contextos de maior peso de alguns falsos amigos.
+
+\begin{table}[t]
+\centering
+\caption{Palavras de contexto com maior PPMI. O lado espanhol foi traduzido para o português.}
+\label{tab:bow}
+\begin{tabular}{@{}p{0.25\columnwidth}p{0.32\columnwidth}p{0.32\columnwidth}@{}}
+\toprule
+Par & Contextos ES & Contextos PT \\
+\midrule
+\pt{exquisito/esquisito} & delicado, sutil, sabor & feio, peculiar \\
+\pt{polvo} & nuvem, leite, cacau & tentáculos, cozido \\
+\pt{oficina} & correios, patentes & mecânica, costura \\
+\pt{cena} & gala, almoço, natal & filmar, créditos \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mineração e validação manual}
+
+A partir dos 41.527 pares de grafia parecida, a seleção de um candidato por palavra deixou 16.239 pares,
+e o filtro de nomes próprios retirou mais 4.634, restando 11.605 candidatos ranqueados. O ranking tem
+uma verificação externa: a fração de pares que o dicionário MUSE já dá como tradução cai de 82\% (entre
+os de grafia idêntica com $P<0{,}5$) para 26\% (com $P\geq0{,}9$).
+
+\begin{table}[t]
+\centering
+\caption{Validação manual cega: 50 pares por grupo, entre os 250 mais prováveis. Intervalos de Wilson a
+95\% entre parênteses.}
+\label{tab:val}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Grupo & Precisão estrita & Precisão ampla \\
+\midrule
+Grafia idêntica & 44\% (31--58) & 60\% (46--72) \\
+Grafia diferente & 94\% (84--98) & 98\% (90--100) \\
+Total & 69\% (59--77) & 79\% (70--86) \\
+\midrule
+Idêntica, metade superior & 68\% & 76\% \\
+Idêntica, metade inferior & 20\% & 44\% \\
+Fora do dicionário MUSE & 78\% & 87\% \\
+No dicionário MUSE & 33\% & 48\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{validacao_rotulos.png}
+\caption{Distribuição dos rótulos manuais por grupo.}
+\label{fig:val}
+\end{figure}
+
+A Tabela~\ref{tab:val} e a Fig.~\ref{fig:val} resumem a validação.
+\begin{itemize}
+\item \textbf{Grafia idêntica:} o ranking discrimina, com 68\% de precisão na metade superior e 20\% na
+  inferior. Extrapolando, há cerca de 110 falsos amigos novos (IC 78--144) entre os 250 primeiros. Entre
+  os confirmados estão \pt{reto} (ES ``desafio''), \pt{sino} (ES ``senão''), \pt{acreditar} (ES
+  ``credenciar''), \pt{precisar} (ES ``especificar''), \pt{chapa}, \pt{arrojado} e \pt{criado}.
+\item \textbf{Grafia diferente:} a precisão é alta, mas a taxa de base também é. Dois vizinhos
+  ortográficos sem origem comum (\pt{vacunas}/\pt{lacunas}, \pt{pegamento}/\pt{pagamento}) quase sempre
+  têm sentidos diferentes, e a metade inferior do ranking acerta tanto quanto a superior.
+\item \textbf{Pós-filtro:} retirar os pares que o dicionário já traduz entre si eleva a precisão total
+  de 69\% para 78\%.
+\end{itemize}
+
+\subsection{Análise de erros}
+
+\textbf{Mineração.} Os 20 cognatos que chegaram ao topo têm cosseno MUSE intermediário (mediana de
+0,46, contra 0,20 nos falsos amigos confirmados). As palavras de contexto apontam três causas.
+\begin{itemize}
+\item \textbf{Locuções gramaticais:} \pt{embargo} ocorre 19.264 vezes em espanhol, quase sempre em
+  \pt{sin embargo} (``porém''), e só 54 vezes em português. O mesmo acontece com \pt{pese a},
+  \pt{detrás de} e \pt{cabe}.
+\item \textbf{Diferença de domínio entre as Wikipedias:}
+  \begin{itemize}
+  \item \pt{partidas}: xadrez e jogos em espanhol, futebol em português;
+  \item \pt{parada}: transporte em espanhol, paradas de sucesso em português.
+  \end{itemize}
+\item \textbf{Palavras raras}, cujos vetores são ruidosos.
+\end{itemize}
+
+\textbf{Baseline na lista anotada.} O MUSE comete 100 erros nos 584 pares: 57 falsos amigos
+classificados como cognatos e 43 cognatos classificados como falsos amigos. Os primeiros têm cosseno
+BoW mediano de 0,16, próximo ao dos cognatos acertados (0,19) e longe do dos falsos amigos acertados
+(0,07). São, em sua maioria, falsos amigos \emph{parciais}, cujo uso dominante coincide nas duas
+línguas: \pt{guitarra} (tocar, bateria, teclados nos dois lados), \pt{copa} (UEFA, FIFA), \pt{reforma}
+(constitucional, protestante), \pt{gabinete} (ministros). Nenhuma representação distribucional pode
+separá-los, porque o contexto típico de fato coincide.
+
+Os cognatos classificados como falsos amigos se devem a três fatores e a erros de rótulo:
+\begin{itemize}
+\item \textbf{nomes próprios:} \pt{belo}, por causa de Belo Horizonte, e \pt{indicado}, por causa das
+  indicações ao Oscar;
+\item \textbf{polissemia:} \pt{bajo}/\pt{baixo}, que em português também é o instrumento;
+\item \textbf{adjetivos eruditos raros}, com contextos quase vazios;
+\item \textbf{rótulos aparentemente errados}, como \pt{tienda}/\pt{tenda} (``loja''/``barraca'')
+  anotado como cognato.
+\end{itemize}
+
+A frequência não explica os erros: a acurácia por quartil de frequência é de 81\%, 89\%, 78\% e 84\%.
+Notamos ainda um viés de coleta na lista: 60\% dos cognatos do subconjunto começam com a letra \pt{i}.
+Esse viés não altera a taxa de erro (15\% contra 16\%), mas limita a representatividade da lista.
+
+\section{Discussão}
+
+Para detectar falsos amigos no nível da palavra, embeddings estáticos alinhados são claramente
+melhores que embeddings multilíngues de frase. A supervisão bilíngue do LaBSE otimiza a equivalência
+entre frases traduzidas, e não a distância entre sentidos de palavras. O espaço resultante é
+anisotrópico: quase tudo que tem forma parecida fica próximo. A informação útil que o LaBSE carrega já
+está nos vetores MUSE.
+
+A análise de erros sugere que o teto de cerca de 84\% vem mais dos rótulos que das representações. A
+maior parte dos erros do baseline são falsos amigos parciais, e um tratamento em três classes
+(cognato, parcial, falso amigo) ou no nível do sentido parece o próximo passo natural.
+
+Na mineração, o grupo de grafia idêntica é o mais informativo, e três ajustes simples melhorariam a
+lista:
+\begin{itemize}
+\item retirar os pares que o dicionário já traduz entre si;
+\item detectar locuções antes de calcular os vetores;
+\item usar corpora de domínio mais geral que a Wikipedia.
+\end{itemize}
+
+\textbf{Limitações.}
+\begin{itemize}
+\item A validação teve um único anotador, sem medida de concordância, e 50 pares por grupo, o que dá
+  intervalos de cerca de $\pm12$ pontos.
+\item A amostra da Wikipedia tem 1 milhão de frases por língua.
+\item Não testamos os vetores contextuais do próprio token (camadas internas do Transformer), que
+  poderiam isolar o sentido da palavra melhor que a média de frases.
+\item Não reportamos resultados com uma lista anotada corrigida.
+\end{itemize}
+
+\section{Conclusão}
+
+Reproduzimos o baseline de Castro et al.\ com vetores MUSE (83\% de acurácia) e mostramos, com testes
+de significância e um controle, que o LaBSE não o supera na detecção de falsos amigos ES--PT (69--71\%),
+nem com a palavra isolada nem em contexto. A contagem de contexto com PPMI é menos precisa, mas
+interpretável, e serviu de instrumento para a análise de erros, que identificou os falsos amigos
+parciais como o principal limite. Aplicado à Wikipedia, o classificador produziu 11.605 candidatos, com
+cerca de 110 falsos amigos novos de grafia idêntica estimados entre os 250 primeiros. O resultado
+negativo é informativo: para relações de sentido entre palavras de línguas próximas, um codificador de
+frase maior não substitui embeddings de palavra bem alinhados.
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}

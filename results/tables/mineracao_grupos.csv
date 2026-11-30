@@ -1,0 +1,9 @@
+faixa,grafia idêntica,pares,no_dicionario
+"cognato provável (<0,5)",False,3053,0.8041270881100557
+"cognato provável (<0,5)",True,6199,0.8209388611066301
+"incerto (0,5–0,7)",False,287,0.4738675958188153
+"incerto (0,5–0,7)",True,633,0.6761453396524486
+"provável (0,7–0,9)",False,260,0.25
+"provável (0,7–0,9)",True,350,0.5542857142857143
+"muito provável (≥0,9)",False,639,0.018779342723004695
+"muito provável (≥0,9)",True,184,0.2554347826086957

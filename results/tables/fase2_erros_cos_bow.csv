@@ -1,0 +1,5 @@
+real,erro,pares,mediana
+cognato,acerto,237,0.19370383024215698
+cognato,cognato → falso amigo,43,0.09187553077936172
+falso amigo,acerto,247,0.0674336850643158
+falso amigo,falso amigo → cognato,57,0.16332945227622986

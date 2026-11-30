@@ -1,0 +1,24 @@
+# ambiente
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# dados grandes (baixados por src/download_data.py ou recalculados)
+data/raw/
+data/processed/
+
+# artefatos LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+docs/paper/paper.pdf
+docs/relatorio_curto/relatorio_curto.pdf
+
+# material da disciplina
+docs/SCC0233_projeto_final.pdf
+docs/SCC0233___Atividade_5*.pdf

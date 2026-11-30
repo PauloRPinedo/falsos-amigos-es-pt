@@ -1,0 +1,237 @@
+\documentclass[conference,a4paper]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Parecidas, mas não iguais: detecção e mineração de falsos amigos espanhol-português (relatório curto)},
+  pdfauthor={Paulo Sebastian Rojo Pinedo}}
+
+\graphicspath{{../../results/figures/}}
+\newcommand{\pt}[1]{\textit{#1}}
+
+\tikzset{
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=3pt,
+              minimum height=7mm, fill=white},
+  data/.style={box, fill=blue!7},
+  proc/.style={box, fill=orange!12},
+  res/.style={box, fill=green!10, font=\footnotesize\bfseries},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lane/.style={draw=gray!60, dashed, rounded corners=3pt, inner sep=4pt},
+  lanelabel/.style={font=\scriptsize\itshape, text=gray!70!black, anchor=south west},
+}
+
+\begin{document}
+
+\title{Parecidas, mas não iguais: detecção e mineração de\\falsos amigos espanhol--português}
+
+\author{\IEEEauthorblockN{Paulo Sebastian Rojo Pinedo}
+\IEEEauthorblockA{SCC0233 -- Aplicações de Aprendizado de Máquina e Mineração de Dados\\
+Instituto de Ciências Matemáticas e de Computação (ICMC), Universidade de São Paulo}}
+
+\maketitle
+
+\begin{abstract}
+Falsos amigos são palavras de grafia parecida e sentido diferente, como \pt{exquisito} (ES,
+``delicioso'') e \pt{esquisito} (PT, ``estranho''). Perguntamos se embeddings multilíngues de frase
+(LaBSE) os detectam melhor que embeddings de palavra alinhados (MUSE), base do método de Castro et al.
+Em 584 pares anotados, com validação cruzada e teste de McNemar, o MUSE atinge 82,9\% de acurácia e o
+LaBSE 69--71\% ($p<0{,}0001$). Aplicado à Wikipedia, o classificador ranqueou 11.605 candidatos novos;
+uma validação manual cega estimou precisão de 94\% (grafia diferente) e 44\% (grafia idêntica) no topo.
+\end{abstract}
+
+\section{Problema e motivação}
+
+Português e espanhol compartilham boa parte do léxico, e cerca de 20\% dos cognatos entre as duas
+línguas são falsos amigos~\cite{sepulveda2011}. Eles enganam estudantes, tradutores e sistemas de
+tradução, e as listas existentes são feitas à mão. A grafia não resolve o problema: o sinal está no
+\emph{uso} das palavras em texto. Castro et al.~\cite{castro2018} detectaram falsos amigos com
+embeddings de palavra alinhados entre línguas. Desde então, codificadores multilíngues de frase como o
+LaBSE~\cite{feng2022} viraram o estado da arte em recuperação cross-lingual.
+
+\textbf{Pergunta:} \emph{o LaBSE detecta falsos amigos ES--PT melhor que embeddings estáticos alinhados
+(MUSE)?} Também queremos \emph{minerar} falsos amigos novos em texto não anotado.
+
+\section{Dados}
+
+\begin{itemize}
+\item \textbf{Lista anotada}~\cite{sepulveda2011}: 718 pares cognato/falso amigo (338/380). Usamos os
+  \textbf{584 pares} cobertos por todas as representações (280 cognatos, 304 falsos amigos; classe
+  majoritária 52,1\%).
+\item \textbf{Embeddings:} MUSE~\cite{conneau2018} (fastText alinhado, 300 d) e LaBSE (768 d).
+\item \textbf{Corpus:} 1 milhão de frases da Wikipedia 2021 por língua, da Leipzig Corpora
+  Collection~\cite{goldhahn2012}; dicionário bilíngue do MUSE para traduzir contextos.
+\end{itemize}
+
+\section{Metodologia}
+
+A Fig.~\ref{fig:fluxo} resume o fluxo do projeto, com duas etapas: \textbf{(A) classificação} na lista
+anotada, para responder à pergunta, e \textbf{(B) mineração} na Wikipedia, para encontrar pares novos.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 6mm]
+  % --- etapa A
+  \node[data] (lista) {Lista anotada\\584 pares};
+  \node[data, below=of lista] (emb) {MUSE · LaBSE\\Wikipedia (BoW)};
+  \node[proc, right=14mm of $(lista)!0.5!(emb)$] (feat) {Features de Castro\\(Fig.~\ref{fig:feat})\\5 representações};
+  \node[proc, right=of feat] (cv) {Validação cruzada\\5 folds estratificada\\SVM RBF · Reg.\ log.};
+  \node[proc, right=of cv] (mcn) {McNemar exato\\vs.\ baseline MUSE};
+  \node[res, right=of mcn] (resp) {Resposta à\\pergunta};
+  \draw[arr] (lista) -- (feat);
+  \draw[arr] (emb) -- (feat);
+  \draw[arr] (feat) -- (cv);
+  \draw[arr] (cv) -- (mcn);
+  \draw[arr] (mcn) -- (resp);
+  % --- etapa B
+  \node[data, below=15mm of emb] (wiki) {Wikipedia ES/PT\\30 mil palavras/língua};
+  \node[proc, right=10mm of wiki] (graf) {Pares de grafia\\parecida (edição $\geq$0,8)\\41.527 pares};
+  \node[proc, right=of graf] (clf) {Classificador\\MUSE + grafia\\(treinado na lista)};
+  \node[proc, right=of clf] (rank) {Filtros e ranking\\por P(falso amigo)\\11.605 candidatos};
+  \node[res, right=of rank] (val) {Validação manual\\cega (100 pares)};
+  \draw[arr] (wiki) -- (graf);
+  \draw[arr] (graf) -- (clf);
+  \draw[arr] (clf) -- (rank);
+  \draw[arr] (rank) -- (val);
+  \draw[arr, dashed, gray] (cv.south) -- node[pos=0.35, right, font=\scriptsize, text=gray!70!black]{melhor modelo} (clf.north);
+  % --- raias
+  \begin{scope}[on background layer]
+    \node[lane, fit=(lista)(emb)(feat)(cv)(mcn)(resp)] (laneA) {};
+    \node[lane, fit=(wiki)(graf)(clf)(rank)(val)] (laneB) {};
+  \end{scope}
+  \node[lanelabel] at (laneA.north west) {(A) classificação na lista anotada};
+  \node[lanelabel] at (laneB.north west) {(B) mineração na Wikipedia};
+\end{tikzpicture}
+\caption{Fluxograma do projeto. Azul: dados; laranja: processamento; verde: saídas avaliadas.}
+\label{fig:fluxo}
+\end{figure*}
+
+\textbf{Representações.} Comparamos cinco formas de representar cada palavra, da mais simples à mais
+recente: \emph{grafia} (similaridade de Levenshtein); \emph{BoW + PPMI}, contagem de contextos numa
+janela de $\pm5$ palavras ponderada por PPMI~\cite{church1990}, com os contextos espanhóis traduzidos
+pelo dicionário MUSE~\cite{rapp1999}; \emph{MUSE}, o baseline; \emph{LaBSE palavra}, a palavra
+isolada; e \emph{LaBSE contexto}, a média do LaBSE de até 16 frases que contêm a palavra.
+
+\textbf{Features.} Em cada espaço calculamos as três features de Castro et al.~\cite{castro2018}
+(Fig.~\ref{fig:feat}). Escolhemos esse protocolo para que a única variável seja a representação.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3.5mm and 4mm]
+  \node[data] (par) {Par (ES, PT)\\\pt{polvo} / \pt{polvo}};
+  \node[proc, below=of par] (vec) {Vetor de cada palavra\\no espaço da representação};
+  \node[proc, below=5mm of vec, text width=18mm] (f2) {(2) posição de PT\\no ranking de\\vizinhos de ES};
+  \node[proc, left=2mm of f2, text width=18mm] (f1) {(1) distância\\de cosseno\\ES--PT};
+  \node[proc, right=2mm of f2, text width=18mm] (f3) {(3) soma das\\distâncias aos\\5 vizinhos};
+  \node[proc, below=5mm of f2] (std) {Padronização + classificador};
+  \node[res, below=of std] (y) {cognato / falso amigo};
+  \draw[arr] (par) -- (vec);
+  \draw[arr] (vec) -- (f1.north); \draw[arr] (vec) -- (f2); \draw[arr] (vec) -- (f3.north);
+  \draw[arr] (f1.south) -- (std); \draw[arr] (f2) -- (std); \draw[arr] (f3.south) -- (std);
+  \draw[arr] (std) -- (y);
+\end{tikzpicture}
+\caption{Extração das três features de Castro et al.\ para um par, repetida em cada representação.}
+\label{fig:feat}
+\end{figure}
+
+\textbf{Avaliação.} Validação cruzada estratificada de 5 folds com semente fixa (os mesmos folds para
+todas as representações), SVM RBF e regressão logística com padronização, e teste exato de McNemar
+sobre as predições fora do fold, comparando cada modelo ao MUSE.
+
+\textbf{Mineração.} Pares de grafia parecida entre as 30 mil palavras mais frequentes de cada
+Wikipedia, sem os pares da lista; um candidato por palavra; nomes próprios removidos. Sorteamos 50
+pares entre os 250 mais prováveis de cada grupo (grafia idêntica e diferente), rotulados por um falante
+nativo sem ver a probabilidade do modelo.
+
+\section{Resultados}
+
+\begin{table}[t]
+\centering
+\caption{Acurácia (\%) em 5 folds sobre os mesmos 584 pares e p-valor de McNemar contra o MUSE (SVM).}
+\label{tab:cv}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Features & SVM & Reg.\ log. & McNemar $p$ \\
+\midrule
+Só grafia & 58,6 & 57,4 & $<0{,}0001$ \\
+BoW + PPMI & 68,2 & 68,2 & $<0{,}0001$ \\
+LaBSE palavra & 69,0 & 68,3 & $<0{,}0001$ \\
+LaBSE contexto & 71,2 & 71,8 & $<0{,}0001$ \\
+\textbf{MUSE (baseline)} & \textbf{82,9} & \textbf{83,4} & --- \\
+MUSE + LaBSE contexto & 82,0 & 82,7 & 0,18 \\
+Todas + grafia & 84,3 & 84,6 & 0,30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fase2_acuracia.png}
+\caption{Acurácia por representação (SVM, 5 folds, IC 95\%). Tracejado: classe majoritária.}
+\label{fig:acc}
+\end{figure}
+
+\textbf{Classificação (Tabela~\ref{tab:cv}, Fig.~\ref{fig:acc}).} O MUSE é o melhor modelo isolado.
+O LaBSE fica 12 a 14 pontos abaixo, com a palavra isolada ou em contexto, e somá-lo ao MUSE não melhora
+o resultado. Combinar todas as features ganha 1,4 ponto, sem significância. \textbf{A resposta à
+pergunta é negativa.} O motivo aparece no cosseno médio entre as palavras: a diferença entre cognatos e
+falsos amigos é 0,26 no MUSE e só 0,06--0,07 no LaBSE, que põe quase todos os pares de grafia parecida
+perto de cosseno 1.
+
+\begin{table}[t]
+\centering
+\caption{Validação manual cega (50 pares por grupo). Estrita: só falsos amigos; ampla: inclui parciais.
+IC de Wilson a 95\%.}
+\label{tab:val}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Grupo & Precisão estrita & Precisão ampla \\
+\midrule
+Grafia idêntica & 44\% (31--58) & 60\% (46--72) \\
+Grafia diferente & 94\% (84--98) & 98\% (90--100) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Mineração (Tabela~\ref{tab:val}).} Estimamos cerca de 110 falsos amigos novos de grafia
+idêntica e 235 de grafia diferente entre os 250 primeiros de cada grupo, como \pt{reto} (ES
+``desafio''), \pt{sino} (ES ``senão'') e \pt{rienda}/\pt{renda}.
+
+\section{Discussão}
+
+\textbf{Comparação com trabalhos relacionados.} Nosso baseline (82,9\%) supera os 77,28\% relatados por
+Castro et al.~\cite{castro2018} com word2vec treinado na Wikipedia, embora a cobertura e os vetores
+sejam diferentes. Sepúlveda e Aluísio~\cite{sepulveda2011} usaram só medidas ortográficas; nossa linha
+``só grafia'' (58,6\%) confirma que a grafia sozinha quase não ajuda. O LaBSE foi treinado para aproximar
+\emph{traduções}, não para separar sentidos de palavras, e um falso amigo de grafia idêntica tende a ser
+tratado como ``a mesma palavra''.
+
+\textbf{Análise de erros.} O MUSE erra 100 dos 584 pares. Os 57 falsos amigos tomados por cognatos são,
+em sua maioria, falsos amigos \emph{parciais} (\pt{copa}, \pt{guitarra}, \pt{reforma}), cujo sentido
+principal coincide nas duas línguas. Nenhum modelo baseado em contexto pode separá-los, o que sugere
+que o teto de $\sim$84\% vem dos rótulos. Na mineração, os erros vêm de locuções (\pt{sin embargo}) e de
+temas diferentes em cada Wikipedia (\pt{partidas}: xadrez $\times$ futebol).
+
+\textbf{Limitações.} Houve um único anotador, e os intervalos da validação ficam em cerca de $\pm12$
+pontos. A amostra é de 1 milhão de frases por língua, e não testamos vetores contextuais do próprio
+token.
+
+\section{Conclusão}
+
+Embeddings estáticos alinhados (MUSE, 82,9\%) superam embeddings multilíngues de frase (LaBSE, 69--71\%)
+na detecção de falsos amigos ES--PT, com significância estatística. O classificador permitiu minerar
+centenas de falsos amigos novos com boa precisão. Como próximo passo, propomos tratar os parciais como
+uma terceira classe. Código, dados e notebook executável:
+\url{https://github.com/PauloRPinedo/falsos-amigos-es-pt}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{../paper/referencias}
+
+\end{document}

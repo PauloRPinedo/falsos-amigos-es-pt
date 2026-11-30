@@ -1,0 +1,5 @@
+modelo,consultas,n,P@1,P@5
+MUSE (fastText alinhado),todas,1500,0.8113333333333334,0.9066666666666666
+MUSE (fastText alinhado),grafia diferente,667,0.7316341829085458,0.8515742128935532
+LaBSE (palavra isolada),todas,1500,0.7733333333333333,0.89
+LaBSE (palavra isolada),grafia diferente,667,0.49025487256371814,0.7526236881559221

@@ -1,0 +1,8 @@
+| ES        | PT        | rótulo        |   cos BoW | contextos de ES (traduzidos)                                                          | contextos de PT                                                             |
+|:----------|:----------|:--------------|----------:|:--------------------------------------------------------------------------------------|:----------------------------------------------------------------------------|
+| exquisito | esquisito | falso amigo   |     0.048 | polpa, violinista, trans, delicado, discutiu, sutil, poético, sabor                   | feio, unindo, crazy, habitado, peculiar, começava, politicamente, sabor     |
+| polvo     | polvo     | falso amigo   |     0.031 | galinha, nuvem, cacau, leite, polímero, moscas, acumulado, solúvel                    | tentáculos, chef, cozido, boneco, tubarões, ellen, almoço, gigante          |
+| oficina   | oficina   | falso amigo   |     0.126 | correios, patentes, postal, estatística, astronautas, estatísticas, turismo, esquadra | mecânica, costura, werner, montou, têxtil, atores, forno, pás               |
+| cena      | cena      | falso amigo   |     0.156 | orton, oferecida, gala, raw, almoço, natal, elegante, leonardo                        | underground, filmar, créditos, indie, filmou, hardcore, orton, crime        |
+| ciudad    | cidade    | fora da lista |     0.675 | méxico, york, ares, fictícia, centro, povoada, velha, panorâmica                      | natal, fortificada, centro, vizinha, muralhas, fictícia, arredores, bairros |
+| historia  | história  | fora da lista |     0.610 | narra, geografia, antropologia, evolutiva, avança, natural, contar, vol               | narra, geografia, contar, confunde, quadrinhos, vol, historiografia, nfl    |
